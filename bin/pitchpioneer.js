@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
+import { templates } from '../src/templates.js';
 
 const args = process.argv.slice(2);
 
@@ -19,22 +20,11 @@ function parseArgs(argv){
 function sample(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 
 function genElevator(topic, audience){
-  const hooks = [
-    `我们在用${topic} 解决一个被忽视但常见的问题。`,
-    `${topic} 帮助${audience} 在关键场景省时省心。`,
-    `把复杂的 ${topic} 变成人人可用的按钮。`
-  ];
-  const proof = [
-    '已有早期用户在私测中验证价值。',
-    '纸面原型已跑通关键路径。',
-    '开放候补名单，正在收集场景反馈。'
-  ];
-  const ask = [
-    '寻求早期信任用户与产品建议。',
-    '寻找渠道合作与种子用户。',
-    '欢迎技术结对与场景共创。'
-  ];
-  return [sample(hooks), sample(proof), sample(ask)].join('\n');
+  const hook = sample(templates.hooks);
+  const proof = sample(templates.proofs);
+  const ask = sample(templates.asks);
+  const h = typeof hook === 'function' ? hook(topic, audience) : hook;
+  return [h, proof, ask].join('\n');
 }
 
 function genQuestions(topic){
@@ -85,4 +75,3 @@ function main(){
 }
 
 main();
-
