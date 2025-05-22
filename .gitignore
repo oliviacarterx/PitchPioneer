@@ -1,0 +1,12 @@
+AGENTS.md
+tmp
+.claude
+*.env
+dist
+venv
+build
+__pycache__
+.DS_Store
+CLAUDE.md
+*.log
+pitches/

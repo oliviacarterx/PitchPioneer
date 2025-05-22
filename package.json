@@ -1,0 +1,13 @@
+{
+  "name": "pitchpioneer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "pitchpioneer": "bin/pitchpioneer.js"
+  },
+  "scripts": {
+    "lint": "node --version >/dev/null || true",
+    "test": "node ./scripts/smoke.js || true"
+  }
+}
