@@ -22,4 +22,5 @@ pitchpioneer new --topic "AI code review" --audience "Seed investors"
 
 注意：本仓库先以代码为主，不强依赖运行环境，便于逐步迭代。
 
+开发节奏：工作日晚上+周末，尽量保证每次只改一小步。
 

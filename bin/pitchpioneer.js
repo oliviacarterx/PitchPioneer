@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
+import { kebabCase } from '../src/utils.js';
 import { templates } from '../src/templates.js';
 
 const args = process.argv.slice(2);
@@ -67,7 +68,7 @@ function main(){
   const outDir = opts.dir;
   mkdirSync(outDir, { recursive: true });
   const ts = new Date().toISOString().split('T')[0];
-  const fname = `${ts}-${topic.replace(/\s+/g,'_').toLowerCase()}.md`;
+  const fname = `${ts}-${kebabCase(topic)}.md`;
   const outPath = join(outDir, fname);
   const content = render(topic, audience);
   writeFileSync(outPath, content);
